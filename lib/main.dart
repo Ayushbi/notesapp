@@ -12,6 +12,7 @@ import 'package:notes_app/screens/add_Notes.dart';
 import 'package:notes_app/screens/main_notes.dart';
 import 'package:notes_app/screens/setting.dart';
 import 'package:notes_app/services/database.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -21,12 +22,17 @@ Future<void> main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await FirebaseMessaging.instance.requestPermission();
   String? token = await FirebaseMessaging.instance.getToken();
-  print("FCM Token: $token");
+
   // if (token != null) {
   //   await firebase.SaveToken(token);
   // }
+  final prefs = await SharedPreferences.getInstance();
+  final dark = prefs.getBool('dark') ?? false;
   runApp(
     ProviderScope(
+      overrides: [
+      Theme_setting.overrideWith((ref) => dark),
+      ],
         child: const Notes()
     )
   );

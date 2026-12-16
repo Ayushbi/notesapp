@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
+import 'package:notes_app/screens/HomeScreen.dart';
 import 'package:notes_app/screens/Signup.dart';
 import 'package:notes_app/screens/main_notes.dart';
 import 'package:notes_app/screens/setting.dart';
 import 'package:notes_app/services/database.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 class Login extends StatefulWidget {
   const Login({super.key});
 
@@ -14,8 +16,9 @@ class Login extends StatefulWidget {
 
 class _LoginState extends State<Login> {
   final _formkey = GlobalKey<FormState>();
-   final email =TextEditingController();
-   final pass=TextEditingController();
+  final email = TextEditingController();
+  final pass = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -47,48 +50,51 @@ class _LoginState extends State<Login> {
                 height: 500,
                 child: Form(
                   key: _formkey,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      SizedBox(height: 90),
-                      TextFormField(
-                        controller: email,
-                        decoration: InputDecoration(
-                          label: Text("Email"),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(20),
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 15, right: 15),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        SizedBox(height: 90),
+                        TextFormField(
+                          controller: email,
+                          decoration: InputDecoration(
+                            label: Text("Email"),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                            ),
                           ),
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return "Email required";
+                            }
+                            if (!value.contains("@gmail.com")) {
+                              return "Enter valid email";
+                            }
+                            return null;
+                          },
                         ),
-                        validator: (value){
-                          if(value==null||value.isEmpty){
-                            return "Email required";
-                          }
-                          if(!value.contains("@gmail.com")){
-                            return "Enter valid email";
-                          }
-                          return null;
-                        },
-                      ),
 
-                      SizedBox(height: 15),
+                        SizedBox(height: 15),
 
-                      TextFormField(
-                        controller: pass,
-                        decoration: InputDecoration(
-                          label: Text("pass"),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(20),
+                        TextFormField(
+                          controller: pass,
+                          decoration: InputDecoration(
+                            label: Text("pass"),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                            ),
                           ),
-                        ),
-                        validator: (value){
-                          if(value==null||value.isEmpty){
-                            return "Password required";
-                          }
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return "Password required";
+                            }
 
-                          return null;
-                        },
-                      ),
-                    ],
+                            return null;
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -100,21 +106,25 @@ class _LoginState extends State<Login> {
                 height: 60,
                 width: 100,
                 child: ElevatedButton(
-                  onPressed: () async{
-                    if(_formkey.currentState!.validate()){
-                      try{
-                      var data= await firebase.Login(email.text, pass.text);
-                      if(data==true){
-                      final  SharedPreferences token=await  SharedPreferences.getInstance();
-                         token.setBool("Login", true);
-                        Navigator.pushReplacement(context, MaterialPageRoute
-                          (builder: (context)=>Main_notes()));
-                      }
-
-                      }
-                      catch(e){
-                        ScaffoldMessenger.of(context).showSnackBar
-                          (SnackBar(content: Text("$e")));
+                  onPressed: () async {
+                    if (_formkey.currentState!.validate()) {
+                      try {
+                        var data = await firebase.Login(email.text, pass.text);
+                        if (data == true) {
+                          final SharedPreferences token =
+                              await SharedPreferences.getInstance();
+                          token.setBool("Login", true);
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => Homescreen(),
+                            ),
+                          );
+                        }
+                      } catch (e) {
+                        ScaffoldMessenger.of(
+                          context,
+                        ).showSnackBar(SnackBar(content: Text("$e")));
                       }
                     }
                   },

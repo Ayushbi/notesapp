@@ -27,8 +27,12 @@ class _Main_settingState extends ConsumerState<Main_setting> {
               title: Text("Theme"),
               trailing: Switch(
                 value: ref.watch(Theme_setting),
-                onChanged: (value) {
+                onChanged: (value) async{
                   ref.read(Theme_setting.notifier).state = value;
+                  final prefs = await SharedPreferences.getInstance();
+
+                  await prefs.setBool('dark', value);
+
                 },
               ),
             ),

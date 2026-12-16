@@ -49,92 +49,95 @@ class _SignupState extends State<Signup> {
                 height: 500,
                 child: Form(
                   key: _formKey,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      SizedBox(height: 45),
+                  child: Padding(
+                    padding: EdgeInsets.only(right: 15, left: 15),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        SizedBox(height: 45),
 
-                      TextFormField(
-                        controller: email,
-                        decoration: InputDecoration(
-                          label: Text("Email"),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(20),
+                        TextFormField(
+                          controller: email,
+                          decoration: InputDecoration(
+                            label: Text("Email"),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                            ),
                           ),
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return "Email required";
+                            }
+                            if (!value.contains("@gmail.com")) {
+                              return "Enter valid email";
+                            }
+                            return null;
+                          },
                         ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "Email required";
-                          }
-                          if (!value.contains("@gmail.com")) {
-                            return "Enter valid email";
-                          }
-                          return null;
-                        },
-                      ),
 
-                      SizedBox(height: 10),
-                      TextFormField(
-                        controller: Confirm_email,
-                        decoration: InputDecoration(
-                          label: Text("Confirm Email"),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(20),
+                        SizedBox(height: 10),
+                        TextFormField(
+                          controller: Confirm_email,
+                          decoration: InputDecoration(
+                            label: Text("Confirm Email"),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                            ),
                           ),
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return "Email required";
+                            }
+                            if (value != email.text) {
+                              return " Email Mismatched";
+                            }
+                            return null;
+                          },
                         ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "Email required";
-                          }
-                          if (value != email.text) {
-                            return " Email Mismatched";
-                          }
-                          return null;
-                        },
-                      ),
 
-                      SizedBox(height: 10),
+                        SizedBox(height: 10),
 
-                      TextFormField(
-                        controller: pass,
-                        obscureText: true,
-                        decoration: InputDecoration(
-                          label: Text("Password"),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(20),
+                        TextFormField(
+                          controller: pass,
+                          obscureText: true,
+                          decoration: InputDecoration(
+                            label: Text("Password"),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                            ),
                           ),
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return "Password required";
+                            } else if (value.length < 6) {
+                              return "minimum length is 6";
+                            }
+
+                            return null;
+                          },
                         ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "Password required";
-                          } else if (value.length < 6) {
-                            return "minimum length is 6";
-                          }
+                        SizedBox(height: 10),
 
-                          return null;
-                        },
-                      ),
-                      SizedBox(height: 10),
-
-                      TextFormField(
-                        obscureText: true,
-                        decoration: InputDecoration(
-                          label: Text("Confirm Password"),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(20),
+                        TextFormField(
+                          obscureText: true,
+                          decoration: InputDecoration(
+                            label: Text("Confirm Password"),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                            ),
                           ),
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return "Password required";
+                            }
+                            if (value != pass.text) {
+                              return "Password Mismatched";
+                            }
+                            return null;
+                          },
                         ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "Password required";
-                          }
-                          if (value != pass.text) {
-                            return "Password Mismatched";
-                          }
-                          return null;
-                        },
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

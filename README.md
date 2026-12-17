@@ -15,12 +15,15 @@ A cross-platform notes app where you can create, update, and delete rich-text no
 - **Source Code:** [GitHub Repository](https://github.com/Ayushbi/notesapp)
 <!-- - **20-Second App Walkthrough:** [Watch Video Demo](<video-demo-url>) -->
 
-<!--
 ## App Screenshots
-| Notes Dashboard | Rich-Text Editor | Real-Time Sync & Alerts |
+
+| Signup Page | Login Page | Main Page |
 | :---: | :---: | :---: |
-| <img src="screenshots/screen1.png" width="220" alt="Notes Dashboard" /> | <img src="screenshots/screen2.png" width="220" alt="Rich-Text Editor" /> | <img src="screenshots/screen3.png" width="220" alt="Real-Time Sync and Notifications" /> |
--->
+| <img src="images/signup.jpg" width="220" alt="Signup Page" /> | <img src="images/login.jpg" width="220" alt="Login Page" /> | <img src="images/main_page.jpg" width="220" alt="Main Page" /> |
+
+| Editor Page | Settings Page |
+| :---: | :---: |
+| <img src="images/editor.jpg" width="220" alt="Editor Page" /> | <img src="images/setting.jpg" width="220" alt="Settings Page" /> |
 
 ---
 
